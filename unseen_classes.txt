@@ -1,0 +1,15 @@
+train
+airplane
+parking meter
+bear
+cat
+suitcase
+frisbee
+snowboard
+fork
+hot dog
+sandwich
+toilet
+mouse
+toaster
+hair drier

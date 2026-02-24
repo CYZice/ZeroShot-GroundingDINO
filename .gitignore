@@ -1,0 +1,7 @@
+coco_data/
+local_model/
+hf_cache/
+__pycache__/
+*.pyc
+*.zip
+.vscode/

@@ -1,0 +1,10 @@
+torch
+torchvision
+torchaudio
+transformers
+huggingface_hub
+numpy
+pillow
+tqdm
+pycocotools
+opencv-python
