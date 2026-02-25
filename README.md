@@ -73,4 +73,45 @@ python eval_coco.py --visualize
 - `eval_coco.py`: 核心评测脚本，包含所有实验逻辑。
 - `prepare_dataset.py`: 数据集下载与准备脚本。
 - `local_model/`: 本地缓存的 GroundingDINO 模型权重。
-- `深度研究报告.md`: 详细的实验报告与结果分析。
+- `研究报告.md`: 详细的实验报告与结果分析。
+
+## 6. 交付物对照
+
+本节按作业要求的交付物逐条列出本仓库对应文件/目录，便于验收。
+
+### 6.1 代码仓库
+
+1. 环境说明（conda/pip requirements）
+   - `requirements.txt`
+   - 本 README 的「1. 环境配置」
+
+2. 推理脚本、评测脚本、一键运行说明
+   - 一键运行入口（推理 + 评测 + 生成结果 JSON）：`eval_coco.py`
+     - 默认会依次跑 4 组实验：Baseline / Template / Description / Synonyms
+     - 可选生成可视化与失败案例：`python eval_coco.py --visualize`
+   - 单图推理脚本（辅助）：`baseline.py`
+   - 数据集准备脚本：`prepare_dataset.py`
+
+### 6.2 实验报告（PDF/Markdown）
+
+1. 方法简介、零样本设定、实验设计
+2. 定量结果表格、可视化案例
+3. 失败案例分析（至少 2 张图）
+
+对应文件：
+   - 实验报告（Markdown）：`研究报告.md`
+   - 可视化对比图：`viz_comparison/`
+   - 失败案例图：`failure_cases/`
+
+### 6.3 结果文件
+
+1. 检测结果（JSON/COCO 格式等）
+   - `results_baseline.json`
+   - `results_template.json`
+   - `results_description.json`
+   - `results_synonyms.json`
+
+2. 关键日志（训练/推理参数、阈值等）
+   - 关键运行参数来自 `eval_coco.py` 的命令行参数并会在控制台打印（如 device、Prompt 预览等）
+   - 建议保存控制台输出作为日志（示例）：
+     - `python eval_coco.py --limit 500 --box-threshold 0.25 --text-threshold 0.25 --nms-iou 0.5 > run_log.txt`
